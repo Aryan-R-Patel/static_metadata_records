@@ -49,7 +49,7 @@ class MODSExtractor implements MetadataExtractorInterface {
 
       return $this->parseBody($body);
     }
-    catch (Exception $e) {
+    catch (\Exception $e) {
       \Drupal::logger('static_metadata_records')->error("Exception in MODS Records for node $nid. \nError: $e->getMessage().");
       return NULL;
     }
