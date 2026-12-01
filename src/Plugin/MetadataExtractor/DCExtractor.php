@@ -43,7 +43,7 @@ class DCExtractor implements MetadataExtractorInterface {
         return NULL;
       }
       if ($response->getStatusCode() !== 200) {
-        \Drupal::logger('static_metadata_records')->error("HTTP request failed for node $nid. \nStatus: $response->getStatusCode() - $response->getReasonPhrase().");
+        \Drupal::logger('static_metadata_records')->error("HTTP request failed for node $nid. \nStatus: {$response->getStatusCode()} - {$response->getReasonPhrase()}.");
         return NULL;
       }
 
@@ -52,7 +52,7 @@ class DCExtractor implements MetadataExtractorInterface {
       return $this->parseBody($body);
     }
     catch (\Exception $e) {
-      \Drupal::logger('static_metadata_records')->error("Exception in DC Records for node $nid. \nError: $e->getMessage().");
+      \Drupal::logger('static_metadata_records')->error("Exception in DC Records for node $nid. \nError: {$e->getMessage()}.");
       return NULL;
     }
   }
